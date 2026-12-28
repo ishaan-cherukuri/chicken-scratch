@@ -23,12 +23,13 @@ export function glyphSvg(glyph: Glyph): SVGElement {
 interface Options {
   /** Which characters should write themselves. Leave out for none. */
   write?: (ch: string) => boolean
+  atLeast?: number
 }
 
 /** Draws the note into `el` and returns how long the writing takes, in ms. */
-export function drawSheet(el: SVGSVGElement, text: string, hand: Hand, { write }: Options = {}): number {
+export function drawSheet(el: SVGSVGElement, text: string, hand: Hand, { write, atLeast }: Options = {}): number {
   const box = el.getBoundingClientRect()
-  const page = layout(text, (ch) => own(hand, ch) ?? own(house, ch), box.width / box.height || 1.5)
+  const page = layout(text, (ch) => own(hand, ch) ?? own(house, ch), box.width / box.height || 1.5, atLeast)
   el.setAttribute('viewBox', `0 0 ${page.width} ${page.height}`)
   el.setAttribute('aria-label', `Handwritten note: ${text}`)
   el.replaceChildren()

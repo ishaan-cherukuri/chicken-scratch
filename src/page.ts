@@ -19,7 +19,7 @@ export function onResize(el: Element, run: () => void) {
   }).observe(el)
 }
 
-drawSheet($<SVGSVGElement>('.wordmark'), 'chicken scratch', {})
+drawSheet($<SVGSVGElement>('.wordmark'), 'chicken scratch', {}, { atLeast: 1 })
 $('.wordmark').setAttribute('aria-label', 'Chicken Scratch')
 
 // Vercel Web Analytics: page views only, no cookies. Notes live after the #, so cut it off before anything is sent.

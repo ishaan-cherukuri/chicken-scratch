@@ -102,8 +102,12 @@ function refresh() {
         ? `${all.length - left} of ${all.length} letters are yours. The chicken writes the rest.`
         : 'Every letter is yours. Go on, send it.'
   if (status.textContent !== message) status.textContent = message
+  // Until something is drawn, the pad is the thing to do, not the button.
+  $('#send').className = left < all.length ? 'primary' : 'plain'
   rub.disabled = !own(hand, current)
-  next.disabled = !undrawn().some((ch) => ch !== current)
+  const more = undrawn().some((ch) => ch !== current)
+  if (!more && document.activeElement === next) $('#send').focus()
+  next.hidden = !more
 }
 
 function setText(value: string) {
@@ -162,6 +166,8 @@ $('#send').addEventListener('click', () => {
   $<HTMLAnchorElement>('#peek').href = link.value
   $('#copied').textContent = ''
   dialog.showModal()
+  link.scrollLeft = 0
+  ;(share.hidden ? $('#copy') : share).focus()
 })
 
 const canShare = 'share' in navigator && matchMedia('(pointer: coarse)').matches

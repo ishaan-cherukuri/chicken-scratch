@@ -77,8 +77,8 @@ function wrap(text: string, find: (ch: string) => Glyph | undefined, width: numb
 }
 
 /** Finds the biggest writing that fits a sheet of the given width / height. */
-export function layout(text: string, find: (ch: string) => Glyph | undefined, aspect: number): Layout {
-  for (let lines = 2; ; lines++) {
+export function layout(text: string, find: (ch: string) => Glyph | undefined, aspect: number, atLeast = 2): Layout {
+  for (let lines = atLeast; ; lines++) {
     const height = lines * LINE + 50
     const width = height * aspect
     const fit = wrap(text, find, width)

@@ -22,7 +22,7 @@
   <body>
     <header>
       <h1><svg class="wordmark" role="img" aria-label="Chicken Scratch"></svg></h1>
-      <p>Type a note. Scribble its letters. Send it in your handwriting.</p>
+      <p>Send notes in your own handwriting.</p>
     </header>
     <main class="desk">
       <section aria-label="Your note" class="note">
@@ -31,6 +31,7 @@
           <textarea id="words" name="note" aria-label="What the note says" autocomplete="off" hidden></textarea>
         </div>
         <button type="button" id="edit" class="plain">Change the words</button>
+        <div id="tray" role="group" aria-label="Letters in your note"></div>
       </section>
       <section aria-labelledby="ask" class="practice">
         <h2 id="ask">Draw your letters</h2>
@@ -39,9 +40,8 @@
           <button type="button" id="rub" class="plain">Rub out</button>
           <button type="button" id="next" class="solid">Next letter</button>
         </div>
-        <div id="tray" role="group" aria-label="Letters in your note"></div>
+        <button type="button" id="send" class="plain">Send it</button>
         <p id="status" role="status"></p>
-        <button type="button" id="send" class="primary">Send it</button>
       </section>
     </main>
     <footer>

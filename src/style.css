@@ -59,6 +59,10 @@ header {
   gap: 0 24px;
 }
 
+header p {
+  font-size: 0.875rem;
+}
+
 header h1,
 header a {
   display: block;
@@ -66,9 +70,9 @@ header a {
 }
 
 .wordmark {
-  width: 236px;
-  height: 44px;
-  margin-left: -4px;
+  width: 208px;
+  height: 40px;
+  margin-left: -6px;
 }
 
 .wordmark .rule {
@@ -123,6 +127,12 @@ header a {
   }
 }
 
+.hint {
+  fill: #5d6390;
+  font-size: 15px;
+  text-anchor: middle;
+}
+
 /* Paper */
 
 .paper {
@@ -140,7 +150,7 @@ header a {
 }
 
 .desk #sheet {
-  aspect-ratio: 1.75;
+  aspect-ratio: 2.15;
   cursor: text;
 }
 
@@ -163,8 +173,8 @@ header a {
 
 .desk {
   display: grid;
-  gap: 12px;
-  margin-block: 12px 32px;
+  gap: 8px;
+  margin-block: 8px 32px;
 }
 
 .note {
@@ -178,8 +188,9 @@ header a {
 
 .practice {
   display: grid;
-  grid-template: 'ask ask' 'tray tray' 'pad tools' 'status status' 'send send' / minmax(0, 1fr) auto;
-  gap: 10px 12px;
+  grid-template: 'pad ask' 'pad tools' 'send send' 'status status' / minmax(0, 232px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 8px 12px;
 }
 
 #ask {
@@ -189,9 +200,7 @@ header a {
 #pad {
   grid-area: pad;
   width: 100%;
-  max-height: 42dvh;
   aspect-ratio: 1;
-  justify-self: center;
   background: var(--shell);
   border-radius: 6px;
   cursor: crosshair;
@@ -209,8 +218,8 @@ header a {
 }
 
 #tray {
-  grid-area: tray;
   position: relative;
+  justify-self: stretch;
   display: flex;
   gap: 6px;
   margin-inline: -16px;
@@ -257,6 +266,8 @@ header a {
 
 #send {
   grid-area: send;
+  min-height: 56px;
+  font-size: 1.25rem;
 }
 
 /* Buttons */
@@ -280,7 +291,6 @@ button,
   border: 2px solid var(--ink);
   border-radius: 6px;
   text-decoration: none;
-  transition: background-color 0.12s;
 }
 
 .solid {
@@ -439,12 +449,12 @@ dialog .actions .primary {
   flex-basis: 100%;
 }
 
-#copied {
-  min-height: 1.45em;
-  margin-block: 8px;
+#copied:not(:empty) {
+  margin-top: 12px;
 }
 
 .ends {
+  margin-top: 8px;
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -472,6 +482,7 @@ dialog .actions .primary {
 }
 
 .reading .plain {
+  flex: 1 1 160px;
   min-height: 56px;
 }
 
@@ -480,9 +491,10 @@ dialog .actions .primary {
     aspect-ratio: 1.6;
   }
 
-  .reading .primary {
+  .reading .primary,
+  .reading .plain {
     flex: 0 0 auto;
-    padding-inline: 40px;
+    padding-inline: 32px;
   }
 }
 
@@ -491,9 +503,13 @@ dialog .actions .primary {
     padding: 32px 40px 24px;
   }
 
+  header p {
+    font-size: 1.125rem;
+  }
+
   .wordmark {
-    width: 344px;
-    height: 64px;
+    width: 330px;
+    height: 60px;
   }
 
   .desk {
@@ -511,13 +527,9 @@ dialog .actions .primary {
   }
 
   .practice {
-    grid-template: 'ask' 'pad' 'tools' 'tray' 'status' 'send' / minmax(0, 1fr);
+    grid-template: 'ask' 'pad' 'tools' 'send' 'status' / minmax(0, 1fr);
     align-content: start;
     gap: 12px;
-  }
-
-  #pad {
-    max-height: none;
   }
 
   .tools {

@@ -10,7 +10,9 @@ export function createPad(el: SVGSVGElement, onStroke: (s: Stroke) => void): Pad
   const ink = svg('g', { class: 'ink mine' })
   for (const [y, kind] of [[CAPS, 'rule'], [XHEIGHT, 'rule dashed'], [BASELINE, 'rule']] as const)
     el.append(svg('line', { x1: 0, x2: GRID, y1: y, y2: y, class: kind }))
-  el.append(ink)
+  const hint = svg('text', { x: GRID / 2, y: 110, class: 'hint', 'aria-hidden': 'true' })
+  hint.textContent = 'scribble here'
+  el.append(hint, ink)
 
   let pointer: number | null = null
   let stroke: Stroke = []
@@ -32,6 +34,7 @@ export function createPad(el: SVGSVGElement, onStroke: (s: Stroke) => void): Pad
     el.setPointerCapture(pointer)
     stroke = []
     add(e)
+    hint.remove()
     live = svg('path', { d: toPath(stroke) })
     ink.append(live)
   })
@@ -51,6 +54,7 @@ export function createPad(el: SVGSVGElement, onStroke: (s: Stroke) => void): Pad
 
   return {
     show(glyph) {
+      if (glyph.length) hint.remove()
       ink.replaceChildren(...glyph.map((s) => svg('path', { d: toPath(s) })))
     },
   }
