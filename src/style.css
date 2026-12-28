@@ -73,6 +73,7 @@ header a {
   width: 208px;
   height: 40px;
   margin-left: -6px;
+  overflow: visible;
 }
 
 .wordmark .rule {
