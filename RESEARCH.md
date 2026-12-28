@@ -56,6 +56,9 @@ Scores are my judgment. The links below are what they rest on.
 
 ## Top 3, and trying to kill each
 
+Bingo cards tied for second on score but were cut before this stage: [Kapwing](https://www.kapwing.com/explore/2027-new-year-bingo-card-template)
+and others already have free 2027 templates. Sealed predictions took its place because it shares better.
+
 **1. Handwritten notes.**
 Competitors: [Ductus](https://ductus.sorenblank.com) and [Handwriting to Font](https://www.handtofont.com) (free, but they give you a font file, not a note),
 [Calligraphr](https://www.calligraphr.com/en/) (account and paid tiers), [LetterWow](https://letterwow.com/) (someone else's handwriting, paid),
