@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Chicken Scratch: notes in your own handwriting</title>
+    <meta name="description" content="Type a note, scribble the letters it needs, and send a link that writes itself out in your handwriting. Free, no account." />
+    <meta name="theme-color" content="#FFC629" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Chicken Scratch: notes in your own handwriting" />
+    <meta property="og:description" content="Type a note, scribble the letters it needs, and send a link that writes itself out in your handwriting. Free, no account." />
+    <meta property="og:url" content="https://chicken-scratch.vercel.app/" />
+    <meta property="og:image" content="https://chicken-scratch.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://chicken-scratch.vercel.app/" />
+    <script type="module" src="/src/write.ts"></script>
+  </head>
+  <body>
+    <header>
+      <h1><svg class="wordmark" role="img" aria-label="Chicken Scratch"></svg></h1>
+      <p>Type a note. Scribble its letters. Send it in your handwriting.</p>
+    </header>
+    <main class="desk">
+      <section aria-label="Your note" class="note">
+        <div class="paper">
+          <svg id="sheet" role="img" aria-label="Handwritten note"></svg>
+          <textarea id="words" name="note" aria-label="What the note says" autocomplete="off" hidden></textarea>
+        </div>
+        <button type="button" id="edit" class="plain">Change the words</button>
+      </section>
+      <section aria-labelledby="ask" class="practice">
+        <h2 id="ask">Draw your letters</h2>
+        <svg id="pad" viewBox="0 0 200 200" role="img" aria-label="Drawing pad. Use a finger, pen or mouse. Letters you skip are written by the chicken."></svg>
+        <div class="tools">
+          <button type="button" id="rub" class="plain">Rub out</button>
+          <button type="button" id="next" class="solid">Next letter</button>
+        </div>
+        <div id="tray" role="group" aria-label="Letters in your note"></div>
+        <p id="status" role="status"></p>
+        <button type="button" id="send" class="primary">Send it</button>
+      </section>
+    </main>
+    <footer>
+      <p>The whole note is inside its link, so it never reaches a server. Anyone with the link can read it and see the letters you drew for it.</p>
+      <p>
+        <a href="https://github.com/ishaan-cherukuri/chicken-scratch/issues/new">Tell me what’s broken</a>
+        <a href="https://github.com/ishaan-cherukuri/chicken-scratch">Source code</a>
+        <button type="button" id="forget" class="link">Erase my letters from this device</button>
+      </p>
+    </footer>
+    <dialog id="sent" aria-labelledby="ready">
+      <h2 id="ready">Your note is ready</h2>
+      <label for="link">Send this link to one person who’ll laugh</label>
+      <input id="link" name="link" readonly autocomplete="off" spellcheck="false" />
+      <div class="actions">
+        <button type="button" id="share" class="primary">Share link</button>
+        <button type="button" id="copy" class="solid">Copy link</button>
+        <button type="button" id="save" class="plain">Save as picture</button>
+      </div>
+      <p id="copied" role="status"></p>
+      <p class="ends"><a id="peek" target="_blank" rel="noopener">See what they’ll see</a> <button type="button" id="close" class="link">Keep writing</button></p>
+    </dialog>
+    <noscript>Chicken Scratch needs JavaScript to draw your handwriting.</noscript>
+  </body>
+</html>

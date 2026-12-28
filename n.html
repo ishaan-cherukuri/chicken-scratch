@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Someone wrote you a note</title>
+    <meta name="description" content="Open it and watch it write itself out by hand." />
+    <meta name="theme-color" content="#FFC629" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Someone wrote you a note" />
+    <meta property="og:description" content="Open it and watch it write itself out by hand." />
+    <meta property="og:url" content="https://chicken-scratch.vercel.app/n" />
+    <meta property="og:image" content="https://chicken-scratch.vercel.app/og-note.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="noindex" />
+    <script type="module" src="/src/read.ts"></script>
+  </head>
+  <body class="reading">
+    <header>
+      <a href="/"><svg class="wordmark" role="img" aria-label="Chicken Scratch"></svg></a>
+    </header>
+    <main>
+      <h1 id="title">Someone wrote you a note</h1>
+      <div class="paper" id="paper"><svg id="sheet" role="img" aria-label="Handwritten note"></svg></div>
+      <p id="torn" hidden>Part of the link is missing, so there’s nothing to read. Ask them to send the whole thing again.</p>
+      <div class="actions">
+        <a href="/?reply" id="reply" class="primary">Write back</a>
+        <button type="button" id="again" class="plain">Watch it again</button>
+      </div>
+    </main>
+    <footer>
+      <p>Made with Chicken Scratch: type a note, scribble its letters, send the link. Free, no account.</p>
+      <p>
+        <a href="https://github.com/ishaan-cherukuri/chicken-scratch/issues/new">Tell me what’s broken</a>
+        <a href="https://github.com/ishaan-cherukuri/chicken-scratch">Source code</a>
+      </p>
+    </footer>
+    <noscript>Chicken Scratch needs JavaScript to draw this note.</noscript>
+  </body>
+</html>
